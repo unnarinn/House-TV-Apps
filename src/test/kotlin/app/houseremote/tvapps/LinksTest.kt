@@ -17,7 +17,7 @@ class LinksTest {
     private val listApps =
         ListApps(61001, "c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7".decodeHex())
 
-    /** The README prints these, for others to test their remotes with. They were made with Python's cryptography. */
+    /** DEVELOPERS.md prints these, for others to test their remotes with. They were made with Python's cryptography. */
     @Test
     fun `the links and the answer stay as they were published`() {
         assertEquals(OpenApp("com.example.films"), readLink("housetvapps://open/com.example.films"))
