@@ -27,11 +27,11 @@ cd House-TV-Apps
 
 On Windows, use `.\gradlew.bat installDebug`.
 
-## Credits
+## Licence
 
-The name is set in [Instrument Sans](https://github.com/Instrument/instrument-sans), under the
-[SIL Open Font License](src/main/assets/ofl.txt). The arrows in the logo are from Google's
-[Material Symbols](https://github.com/google/material-design-icons), under the [Apache License 2.0](src/main/assets/apache.txt).
+[MIT](LICENSE). The font and the arrows in the logo keep their own licences:
+[Instrument Sans](https://github.com/Instrument/instrument-sans) the [SIL Open Font License](src/main/assets/ofl.txt), and Google's
+[Material Symbols](https://github.com/google/material-design-icons) the [Apache License 2.0](src/main/assets/apache.txt).
 
 ---
 
