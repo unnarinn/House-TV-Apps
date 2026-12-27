@@ -29,7 +29,7 @@ On Windows, use `.\gradlew.bat installDebug`.
 
 ## Licence
 
-[MIT](LICENSE). The font and the arrows in the logo keep their own licences:
+[GPLv3](LICENSE), © 2026 unnarinn. The font and the arrows in the logo keep their own licences:
 [Instrument Sans](https://github.com/Instrument/instrument-sans) the [SIL Open Font License](src/main/assets/ofl.txt), and Google's
 [Material Symbols](https://github.com/google/material-design-icons) the [Apache License 2.0](src/main/assets/apache.txt).
 

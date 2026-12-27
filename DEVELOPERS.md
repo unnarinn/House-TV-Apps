@@ -155,3 +155,8 @@ python tv_apps.py <address of the TV> com.google.android.youtube.tv
 ```
 
 It ends with a `TimeoutError` when House TV Apps is not on the TV.
+
+## Licence
+
+House TV Apps is under the [GPLv3](LICENSE). You may also use [app_list.proto](src/main/proto/app_list.proto) and the example above under
+the [MIT licence](https://opensource.org/license/mit), © 2026 unnarinn.
