@@ -1,0 +1,15 @@
+[versions]
+agp = "9.5.3"
+kotlin = "2.4.21"
+wire = "7.2.2"
+junit = "4.13.2"
+ktfmt = "0.29.0"
+
+[libraries]
+junit = { module = "junit:junit", version.ref = "junit" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+ktfmt = { id = "com.ncorti.ktfmt.gradle", version.ref = "ktfmt" }
+wire = { id = "com.squareup.wire", version.ref = "wire" }

@@ -1,0 +1,62 @@
+name: Release
+
+# A tag such as v0.2 makes a draft release with the signed app. It is public once someone presses Publish on GitHub. The bundle
+# for Google Play stays with the workflow run.
+on:
+  push:
+    tags: [v*]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: ./.github/workflows/checks.yml
+
+  # Apart from the build, so that nothing the build downloads and runs can reach the key.
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # to make the release
+    env:
+      APK: apk/release/house-tv-apps-release-unsigned.apk
+      BUNDLE: bundle/release/house-tv-apps-release.aab
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: unsigned-app
+      - name: Compare the tag with the version in the app
+        run: |
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          echo "$tools" >> "$GITHUB_PATH"
+          version=$("$tools/aapt2" dump badging "$APK" | sed -n "s/^package:.* versionName='\([^']*\)'.*/\1/p")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::The tag is $GITHUB_REF_NAME, but versionName in build.gradle.kts is $version"
+            exit 1
+          fi
+      # apksigner cannot sign a bundle, and jarsigner has to be told the name of the key.
+      - name: Sign the app and the bundle
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: |
+          key="$RUNNER_TEMP/key.p12"
+          base64 -d <<< "$SIGNING_KEY" > "$key"
+          apksigner sign --ks "$key" --ks-pass env:SIGNING_PASSWORD --out "house-tv-apps-$GITHUB_REF_NAME.apk" "$APK"
+          name=$(keytool -list -keystore "$key" -storepass:env SIGNING_PASSWORD | sed -n 's/, .*PrivateKeyEntry.*//p')
+          jarsigner -keystore "$key" -storepass:env SIGNING_PASSWORD \
+            -signedjar "house-tv-apps-$GITHUB_REF_NAME.aab" "$BUNDLE" "$name"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: for-google-play
+          path: house-tv-apps-${{ github.ref_name }}.aab
+          if-no-files-found: error
+      - name: Make a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "house-tv-apps-$GITHUB_REF_NAME.apk" \
+            --draft --verify-tag --generate-notes --title "$GITHUB_REF_NAME"

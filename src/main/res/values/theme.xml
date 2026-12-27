@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="screen">#080809</color>
+    <color name="text">#f2f3f5</color>
+    <color name="quiet_text">#a2a5ac</color>
+
+    <style name="App" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/screen</item>
+    </style>
+</resources>

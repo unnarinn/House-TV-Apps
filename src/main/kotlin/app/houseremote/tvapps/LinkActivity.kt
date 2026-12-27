@@ -1,0 +1,31 @@
+package app.houseremote.tvapps
+
+import android.app.Activity
+import android.os.Bundle
+import android.widget.Toast
+
+/**
+ * Takes the links from remotes. It has no window and finishes at once, so what is playing on the TV pauses only for a
+ * moment. Any app on the TV can start it too, with any link.
+ */
+class LinkActivity : Activity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        when (val request = intent.dataString?.let(::readLink)) {
+            is OpenApp -> open(request.id)
+            is ListApps -> scheduleList(request)
+            null -> {}
+        }
+        finish()
+    }
+
+    private fun open(id: String) {
+        val start = packageManager.getLeanbackLaunchIntentForPackage(id)
+        try {
+            if (start != null) return startActivity(start)
+        } catch (_: SecurityException) {
+            // Only the system may open this app, so it counts as missing.
+        }
+        Toast.makeText(applicationContext, R.string.not_installed, Toast.LENGTH_LONG).show()
+    }
+}
