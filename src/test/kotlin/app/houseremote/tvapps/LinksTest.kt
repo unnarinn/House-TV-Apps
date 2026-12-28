@@ -22,6 +22,7 @@ class LinksTest {
     @Test
     fun `the links and the answer stay as they were published`() {
         assertEquals(OpenApp("com.example.films"), readLink("housetvapps://open/com.example.films"))
+        assertEquals(OpenPictureSettings, readLink("housetvapps://settings/picture"))
         assertEquals(listApps, readLink("housetvapps://list?port=61001&key=$KEY"))
         val apps =
             listOf(
@@ -35,6 +36,7 @@ class LinksTest {
     @Test
     fun `unknown parts of a link are ignored`() {
         assertEquals(OpenApp("com.example.films"), readLink("housetvapps://open/com.example.films/later?later=1#later"))
+        assertEquals(OpenPictureSettings, readLink("housetvapps://settings/picture/later?later=1#later"))
         assertEquals(listApps, readLink("housetvapps://list/later?later=1&port=61001&later&key=$KEY&=#later"))
     }
 
@@ -51,6 +53,8 @@ class LinksTest {
                 "housetvapps://open",
                 "housetvapps://open/",
                 "housetvapps://open//com.example.films",
+                "housetvapps://settings",
+                "housetvapps://settings/later",
                 "housetvapps://later/thing",
                 "https://open/com.example.films",
                 list(port = "port"),

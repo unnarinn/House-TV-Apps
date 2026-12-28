@@ -6,6 +6,7 @@ A Google TV does not tell a remote which apps it has. This small app does. Put i
 [House TV Remote](https://github.com/unnarinn/House-TV-Remote) on your phone shows them all.
 
 - There is nothing to set up on the TV.
+- It can open the TV's picture settings too, which a phone cannot do by itself.
 - It only runs for a moment, when the phone asks.
 - No ads, no account, and nothing is sent to the internet. [Privacy policy](PRIVACY.md).
 

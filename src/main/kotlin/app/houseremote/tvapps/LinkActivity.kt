@@ -1,18 +1,22 @@
 package app.houseremote.tvapps
 
 import android.app.Activity
+import android.content.ActivityNotFoundException
+import android.content.Intent
 import android.os.Bundle
+import android.provider.Settings
 import android.widget.Toast
 
 /**
- * Takes the links from remotes. It has no window and finishes at once, so what is playing on the TV pauses only for a
- * moment. Any app on the TV can start it too, with any link.
+ * Takes the links from remotes. It has no window and finishes at once, so by itself it pauses what is playing on the TV
+ * only for a moment. Any app on the TV can start it too, with any link.
  */
 class LinkActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         when (val request = intent.dataString?.let(::readLink)) {
             is OpenApp -> open(request.id)
+            OpenPictureSettings -> openPictureSettings()
             is ListApps -> scheduleList(request)
             null -> {}
         }
@@ -28,4 +32,15 @@ class LinkActivity : Activity() {
         }
         Toast.makeText(applicationContext, R.string.not_installed, Toast.LENGTH_LONG).show()
     }
+
+    /** Android's own settings for TVs have no page for the picture. Unless the maker added one, all settings open. */
+    private fun openPictureSettings() =
+        try {
+            openSettings(Settings.ACTION_DISPLAY_SETTINGS)
+        } catch (_: ActivityNotFoundException) {
+            openSettings(Settings.ACTION_SETTINGS)
+        }
+
+    /** In their own task and not the link's, so that a second link shows them again and makes no second copy. */
+    private fun openSettings(action: String) = startActivity(Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
 }
