@@ -10,7 +10,8 @@ private const val KEY = "yMnKy8zNzs_Q0dLT1NXW19jZ2tvc3d7f4OHi4-Tl5uc"
 private const val NONCE = "000102030405060708090a0b"
 private const val ANSWER =
     "000102030405060708090a0bd20575f860f429e2b39a57d42b86b5a7b3d367a09fe3b10d64576f6465fd3e001bbbb934e286" +
-        "b893cbaa71f22b50221a339f48804cb8c407b58f2b4627adbbc98974ed50d275e4738c6b72b66452d3af"
+        "b893cbaa71f22b50221a339f48804cb8c407b58f2b4627adbbc9bfa251d029d41243baeef45070618ec581f44c55da1cadb7" +
+        "39e6ac92a4e63c56f3cd10c2fc4d584258940a6b"
 
 class LinksTest {
 
@@ -26,6 +27,7 @@ class LinksTest {
             listOf(
                 ListedApp("com.example.films", "Películas", "010203".decodeHex()),
                 ListedApp("com.example.news", "News"),
+                ListedApp("com.example.home", "Home", is_home_screen = true),
             )
         assertEquals(ANSWER, listApps.answer(apps, NONCE.decodeHex().toByteArray()).toByteString().hex())
     }

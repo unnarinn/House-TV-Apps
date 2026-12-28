@@ -67,28 +67,32 @@ message ListedApp {
   string id = 1;  // its package name
   string name = 2;  // in the language of the TV
   bytes icon = 3;  // a square WebP picture of at most 192 x 192. Empty when the app has none
+  bool is_home_screen = 4;  // it can be the TV's home screen itself, as other launchers can
 }
 ```
 
 The apps are in no particular order, and House TV Apps itself is left out. Later versions may add fields to these messages.
 
-Asking for the list pauses the app on the screen for a moment, and some then have to load their stream again. So keep the list, and do
-not ask for a new one while an app from it is on the screen. To a remote with feature 4, the TV names that app in
-`remote_ime_key_inject`, field 20 of its message.
+Asking for the list pauses the app on the screen for a moment, and some then have to load their stream again. So keep the list, and do not
+ask for a new one while an app from it is on the screen, unless that app has `is_home_screen`. Then the TV is most likely on its home
+screen. The TV's settings may have it too, because they stand in for the home screen while the TV starts. To a remote with feature 4, the TV
+names the app on the screen in `remote_ime_key_inject`, field 20 of its message.
 
 ## Test vector
 
-For `housetvapps://list?port=61001&key=yMnKy8zNzs_Q0dLT1NXW19jZ2tvc3d7f4OHi4-Tl5uc`, this is an answer with two apps, in hex:
+For `housetvapps://list?port=61001&key=yMnKy8zNzs_Q0dLT1NXW19jZ2tvc3d7f4OHi4-Tl5uc`, this is an answer with three apps, in hex:
 
 ```
 000102030405060708090a0bd20575f860f429e2b39a57d42b86b5a7b3d367a09fe3b10d64576f6465fd3e001bbbb934e286b893
-cbaa71f22b50221a339f48804cb8c407b58f2b4627adbbc98974ed50d275e4738c6b72b66452d3af
+cbaa71f22b50221a339f48804cb8c407b58f2b4627adbbc9bfa251d029d41243baeef45070618ec581f44c55da1cadb739e6ac92
+a4e63c56f3cd10c2fc4d584258940a6b
 ```
 
-| `id` | `name` | `icon` |
-|---|---|---|
-| `com.example.films` | `Películas` | `010203` |
-| `com.example.news` | `News` | empty |
+| `id` | `name` | `icon` | `is_home_screen` |
+|---|---|---|---|
+| `com.example.films` | `Películas` | `010203` | false |
+| `com.example.news` | `News` | empty | false |
+| `com.example.home` | `Home` | empty | true |
 
 ## Example
 
