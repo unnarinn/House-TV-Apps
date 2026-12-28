@@ -8,8 +8,8 @@ import android.provider.Settings
 import android.widget.Toast
 
 /**
- * Takes the links from remotes. It has no window and finishes at once, so what is playing on the TV pauses only for a
- * moment. Any app on the TV can start it too, with any link.
+ * Takes the links from remotes. It has no window and finishes at once, so by itself it pauses what is playing on the TV
+ * only for a moment. Any app on the TV can start it too, with any link.
  */
 class LinkActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -36,8 +36,11 @@ class LinkActivity : Activity() {
     /** Android's own settings for TVs have no page for the picture. Unless the maker added one, all settings open. */
     private fun openPictureSettings() =
         try {
-            startActivity(Intent(Settings.ACTION_DISPLAY_SETTINGS))
+            openSettings(Settings.ACTION_DISPLAY_SETTINGS)
         } catch (_: ActivityNotFoundException) {
-            startActivity(Intent(Settings.ACTION_SETTINGS))
+            openSettings(Settings.ACTION_SETTINGS)
         }
+
+    /** In their own task and not the link's, so that a second link shows them again and makes no second copy. */
+    private fun openSettings(action: String) = startActivity(Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
 }
