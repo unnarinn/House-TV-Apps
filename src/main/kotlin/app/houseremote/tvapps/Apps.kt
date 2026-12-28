@@ -25,18 +25,22 @@ private const val APPS_PER_GC = 10
 
 /** The apps with a place on the TV's home screen, without this one. */
 fun Context.appsOnTv(): List<ListedApp> {
-    val onHomeScreen = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER)
+    val homeScreens = packageManager.activitiesOf(Intent.CATEGORY_HOME).map { it.activityInfo.packageName }.toSet()
     val painter = IconPainter()
     return packageManager
-        .queryIntentActivities(onHomeScreen, 0)
+        .activitiesOf(Intent.CATEGORY_LEANBACK_LAUNCHER)
         .distinctBy { it.activityInfo.packageName }
         .filter { it.activityInfo.packageName != packageName }
         .mapIndexed { index, app ->
             if (index % APPS_PER_GC == 0) Runtime.getRuntime().gc()
             val icon = app.icon(packageManager)?.let(painter::paint) ?: ByteString.EMPTY
-            ListedApp(app.activityInfo.packageName, app.loadLabel(packageManager).toString(), icon)
+            val id = app.activityInfo.packageName
+            ListedApp(id, app.loadLabel(packageManager).toString(), icon, id in homeScreens)
         }
 }
+
+private fun PackageManager.activitiesOf(category: String) =
+    queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(category), 0)
 
 /** The app's icon in its highest resolution. Null when it has none, or it cannot be read. */
 private fun ResolveInfo.icon(packages: PackageManager): Drawable? =

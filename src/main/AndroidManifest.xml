@@ -11,11 +11,15 @@
         android:name="android.hardware.touchscreen"
         android:required="false" />
 
-    <!-- Lets the app see the other apps on the TV's home screen. -->
+    <!-- Lets the app see the other apps on the TV's home screen, and which of them can be the home screen themselves. -->
     <queries>
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.HOME" />
         </intent>
     </queries>
 

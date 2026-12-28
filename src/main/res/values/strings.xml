@@ -3,7 +3,7 @@
     <string name="app_name">House TV Apps</string>
     <string name="what_to_do">Open House TV Remote on your phone and touch Apps.</string>
     <!-- Google Play requires this in the app, because it counts a list of installed apps as personal data. -->
-    <string name="what_is_sent">When a remote asks, this app sends it the names, package names and icons of the apps on this TV. It sends nothing else.\nPrivacy policy: github.com/unnarinn/House-TV-Apps</string>
+    <string name="what_is_sent">When a remote asks, this app sends it the names, package names and icons of the apps on this TV, and which of them can be its home screen. It sends nothing else.\nPrivacy policy: github.com/unnarinn/House-TV-Apps</string>
     <!-- For a moment, when a remote asks for an app that was removed. -->
     <string name="not_installed">This app is not on the TV</string>
 </resources>
