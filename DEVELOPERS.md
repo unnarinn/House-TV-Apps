@@ -1,7 +1,7 @@
 # Use House TV Apps from your own remote
 
 Remotes talk to these TVs over the Android TV remote protocol (port 6466), and have to be paired with the TV before they can send
-anything. House TV Apps understands two links, sent over that connection.
+anything. House TV Apps understands three links, sent over that connection.
 
 ## Send a link
 
@@ -30,6 +30,14 @@ housetvapps://open/<package name>
 ```
 
 This opens any app in the list. If the app is not on the TV, a short message there says so.
+
+## Open the picture settings
+
+```
+housetvapps://settings/picture
+```
+
+This opens the TV's settings for the picture, such as its brightness. On a TV that has no page for them, all its settings open.
 
 ## List the apps
 

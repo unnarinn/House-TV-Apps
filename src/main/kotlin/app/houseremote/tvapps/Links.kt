@@ -20,6 +20,9 @@ sealed interface Request
 /** Open the app with the package name [id]. */
 data class OpenApp(val id: String) : Request
 
+/** Open the TV's settings for the picture, such as its brightness. */
+data object OpenPictureSettings : Request
+
 /** Send the list of apps to the first client that connects to [port], encrypted with [key]. */
 data class ListApps(val port: Int, val key: ByteString) : Request {
 
@@ -41,11 +44,15 @@ fun readLink(link: String): Request? {
         }
     if (uri.scheme != "housetvapps") return null
     return when (uri.authority) {
-        "open" -> uri.path.split('/').getOrNull(1)?.takeIf { it.isNotEmpty() }?.let(::OpenApp)
+        "open" -> uri.firstPart?.takeIf { it.isNotEmpty() }?.let(::OpenApp)
+        "settings" -> OpenPictureSettings.takeIf { uri.firstPart == "picture" }
         "list" -> readList(uri.rawQuery.orEmpty().split('&').associate(::readParameter))
         else -> null
     }
 }
+
+private val URI.firstPart
+    get() = path.split('/').getOrNull(1)
 
 private fun readList(parameters: Map<String, String>): ListApps? {
     val port = parameters["port"]?.toIntOrNull()?.takeIf { it in 1..65535 } ?: return null

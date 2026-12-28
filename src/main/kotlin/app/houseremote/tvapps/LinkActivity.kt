@@ -1,7 +1,10 @@
 package app.houseremote.tvapps
 
 import android.app.Activity
+import android.content.ActivityNotFoundException
+import android.content.Intent
 import android.os.Bundle
+import android.provider.Settings
 import android.widget.Toast
 
 /**
@@ -13,6 +16,7 @@ class LinkActivity : Activity() {
         super.onCreate(savedInstanceState)
         when (val request = intent.dataString?.let(::readLink)) {
             is OpenApp -> open(request.id)
+            OpenPictureSettings -> openPictureSettings()
             is ListApps -> scheduleList(request)
             null -> {}
         }
@@ -28,4 +32,12 @@ class LinkActivity : Activity() {
         }
         Toast.makeText(applicationContext, R.string.not_installed, Toast.LENGTH_LONG).show()
     }
+
+    /** Android's own settings for TVs have no page for the picture. Unless the maker added one, all settings open. */
+    private fun openPictureSettings() =
+        try {
+            startActivity(Intent(Settings.ACTION_DISPLAY_SETTINGS))
+        } catch (_: ActivityNotFoundException) {
+            startActivity(Intent(Settings.ACTION_SETTINGS))
+        }
 }
