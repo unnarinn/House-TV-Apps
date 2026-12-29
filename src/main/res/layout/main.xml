@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The padding is what some TVs cut off at the edges. The negative margin makes up for the empty edge of the logo. -->
+<!-- The padding is what some TVs cut off at the edges. Lint does not notice it and suggests a <merge>, which would drop it.
+     The negative margin makes up for the empty edge of the logo. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:paddingHorizontal="48dp"
-    android:paddingVertical="27dp">
+    android:paddingVertical="27dp"
+    tools:ignore="MergeRootFrame">
 
     <LinearLayout
         android:layout_width="wrap_content"
@@ -21,21 +24,21 @@
             android:src="@drawable/logo" />
 
         <TextView
+            android:id="@+id/name"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/instrument_sans"
-            android:fontVariationSettings="'wght' 600"
             android:gravity="center"
             android:text="@string/app_name"
             android:textColor="@color/text"
             android:textSize="40sp" />
 
         <TextView
+            android:id="@+id/what_to_do"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:fontFamily="@font/instrument_sans"
-            android:fontVariationSettings="'wght' 500"
             android:gravity="center"
             android:text="@string/what_to_do"
             android:textColor="@color/quiet_text"

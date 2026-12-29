@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The app's icon, design/logo.svg. The TV cuts it to its own shape. -->
-<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+<!-- The app's icon, design/logo.svg. The TV cuts it to its own shape. It needs no version in one colour, which only
+     phones show. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MonochromeLauncherIcon">
     <background>
         <color android:color="#080809" />
     </background>
