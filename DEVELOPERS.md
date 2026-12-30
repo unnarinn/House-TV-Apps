@@ -8,13 +8,15 @@ anything. House TV Apps understands three links, sent over that connection.
 Send it in field 90 of the remote message, `remote_app_link_launch_request` in some libraries, with only field 1 in it: the link. This
 needs feature 512 among the features that your remote and the TV agree on when they connect.
 
-Leave out field 2, the package, and field 3, which allows the Play Store. With both of them every link goes through the Play Store, even
-when House TV Apps is installed. That is slower, and on a TV without an account the store stays on the screen. With field 2 alone nothing
-happens.
+Leave out field 2, the package name of House TV Apps, and field 3, which allows the Play Store. With both of them every link goes through
+the Play Store, even when House TV Apps is installed. That is slower, and on a TV without an account the store stays on the screen. With
+field 2 alone nothing happens.
 
 If House TV Apps is not installed, the TV shows nothing and answers with an error that contains your link (field 3 of the TV's message).
-Older versions of the TV's remote service then also close the connection. To offer the installation, open the app's page in the TV's Play
-Store with these fields:
+Many TVs then also close the connection, and what you send right after the error is lost. So before you send anything else, wait until the
+TV has sent another message, such as a ping, or until you are connected again.
+
+To offer the installation, open the app's page in the TV's Play Store with this link, where field 2 names the Play Store:
 
 | Field | Value |
 |---|---|
