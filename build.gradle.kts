@@ -31,6 +31,8 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    lint { warningsAsErrors = true }
+
     packaging {
         // What libraries bring along beside their code. Nothing here reads it.
         resources.excludes += "**"
