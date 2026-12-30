@@ -24,7 +24,10 @@ class LinkActivity : Activity() {
     }
 
     private fun open(id: String) {
-        val start = packageManager.getLeanbackLaunchIntentForPackage(id)
+        // Without the flag, an app that was opened by a link into another of its screens gets its first screen on top.
+        // With it, Android also closes the screens that the app wants closed when it is started again.
+        val start =
+            packageManager.getLeanbackLaunchIntentForPackage(id)?.addFlags(Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
         try {
             if (start != null) return startActivity(start)
         } catch (_: SecurityException) {
